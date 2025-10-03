@@ -1,0 +1,117 @@
+# منصة حصن - Frontend Values
+# Hisn Platform Frontend Helm Values
+
+# إعدادات الصورة
+image:
+  repository: hisn-platform/frontend
+  tag: "1.0.0"
+  pullPolicy: IfNotPresent
+
+# إعدادات التكرار
+replicaCount: 2
+
+# إعدادات الخدمة
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 80
+
+# إعدادات الموارد
+resources:
+  limits:
+    cpu: 500m
+    memory: 512Mi
+  requests:
+    cpu: 250m
+    memory: 256Mi
+
+# إعدادات الصحة
+healthCheck:
+  enabled: true
+  path: /health
+  initialDelaySeconds: 30
+  periodSeconds: 30
+  timeoutSeconds: 10
+  failureThreshold: 3
+
+# إعدادات البيئة
+env:
+  REACT_APP_API_URL: "http://hisn-backend:8080/api"
+  REACT_APP_ENVIRONMENT: production
+  TZ: Asia/Riyadh
+
+# إعدادات Nginx
+nginx:
+  enabled: true
+  config:
+    worker_processes: auto
+    worker_connections: 1024
+    keepalive_timeout: 65
+    gzip: true
+    gzip_types:
+      - text/plain
+      - text/css
+      - text/xml
+      - text/javascript
+      - application/json
+      - application/javascript
+      - application/xml+rss
+      - application/atom+xml
+      - image/svg+xml
+
+# إعدادات التخزين
+persistence:
+  enabled: false
+
+# إعدادات الأمان
+securityContext:
+  runAsNonRoot: true
+  runAsUser: 101
+  fsGroup: 101
+
+# إعدادات Pod
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 101
+  fsGroup: 101
+
+# إعدادات Node Selector
+nodeSelector: {}
+
+# إعدادات Tolerations
+tolerations: []
+
+# إعدادات Affinity
+affinity: {}
+
+# إعدادات Annotations
+podAnnotations: {}
+
+# إعدادات Labels
+podLabels: {}
+
+# إعدادات Service Account
+serviceAccount:
+  create: true
+  annotations: {}
+  name: ""
+
+# إعدادات Ingress
+ingress:
+  enabled: false
+  className: ""
+  annotations: {}
+  hosts:
+    - host: hisn-frontend.local
+      paths:
+        - path: /
+          pathType: Prefix
+  tls: []
+
+# إعدادات Autoscaling
+autoscaling:
+  enabled: false
+  minReplicas: 2
+  maxReplicas: 10
+  targetCPUUtilizationPercentage: 80
+  targetMemoryUtilizationPercentage: 80

@@ -1,0 +1,129 @@
+# منصة حصن - Frontend Deployment
+# Hisn Platform Frontend Kubernetes Deployment
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hisn-frontend
+  namespace: hisn-platform
+  labels:
+    app: hisn-platform
+    component: frontend
+    tier: frontend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: hisn-platform
+      component: frontend
+  template:
+    metadata:
+      labels:
+        app: hisn-platform
+        component: frontend
+        tier: frontend
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 101
+        fsGroup: 101
+      containers:
+      - name: frontend
+        image: hisn-platform/frontend:1.0.0
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 80
+          name: http
+        env:
+        - name: REACT_APP_API_URL
+          value: "http://hisn-backend:8080/api"
+        - name: REACT_APP_ENVIRONMENT
+          value: "production"
+        - name: TZ
+          value: "Asia/Riyadh"
+        volumeMounts:
+        - name: nginx-config
+          mountPath: /etc/nginx/nginx.conf
+          subPath: nginx.conf
+        resources:
+          requests:
+            memory: "256Mi"
+            cpu: "250m"
+          limits:
+            memory: "512Mi"
+            cpu: "500m"
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 80
+          initialDelaySeconds: 30
+          periodSeconds: 30
+          timeoutSeconds: 10
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 80
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 3
+      volumes:
+      - name: nginx-config
+        configMap:
+          name: hisn-platform-config
+---
+# منصة حصن - Frontend Service
+# Hisn Platform Frontend Kubernetes Service
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: hisn-frontend
+  namespace: hisn-platform
+  labels:
+    app: hisn-platform
+    component: frontend
+    tier: frontend
+spec:
+  type: ClusterIP
+  ports:
+  - port: 80
+    targetPort: 80
+    protocol: TCP
+    name: http
+  selector:
+    app: hisn-platform
+    component: frontend
+---
+# منصة حصن - Frontend HPA
+# Hisn Platform Frontend Horizontal Pod Autoscaler
+
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: hisn-frontend-hpa
+  namespace: hisn-platform
+  labels:
+    app: hisn-platform
+    component: frontend
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: hisn-frontend
+  minReplicas: 2
+  maxReplicas: 10
+  metrics:
+  - type: Resource
+    resource:
+      name: cpu
+      target:
+        type: Utilization
+        averageUtilization: 80
+  - type: Resource
+    resource:
+      name: memory
+      target:
+        type: Utilization
+        averageUtilization: 80

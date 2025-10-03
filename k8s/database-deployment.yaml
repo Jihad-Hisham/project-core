@@ -1,0 +1,144 @@
+# منصة حصن - Database Deployment
+# Hisn Platform Database Kubernetes Deployment
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hisn-database
+  namespace: hisn-platform
+  labels:
+    app: hisn-platform
+    component: database
+    tier: backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: hisn-platform
+      component: database
+  template:
+    metadata:
+      labels:
+        app: hisn-platform
+        component: database
+        tier: backend
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 999
+        fsGroup: 999
+      containers:
+      - name: postgres
+        image: postgres:15-alpine
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 5432
+          name: postgres
+        env:
+        - name: POSTGRES_DB
+          value: hisn_platform
+        - name: POSTGRES_USER
+          value: hisn_admin
+        - name: POSTGRES_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: hisn-platform-secret
+              key: postgres-password
+        - name: POSTGRES_INITDB_ARGS
+          value: "--encoding=UTF8 --locale=C"
+        - name: TZ
+          value: "Asia/Riyadh"
+        volumeMounts:
+        - name: postgres-data
+          mountPath: /var/lib/postgresql/data
+        - name: postgres-config
+          mountPath: /etc/postgresql/postgresql.conf
+          subPath: postgresql.conf
+        - name: init-scripts
+          mountPath: /docker-entrypoint-initdb.d
+        resources:
+          requests:
+            memory: "512Mi"
+            cpu: "250m"
+          limits:
+            memory: "2Gi"
+            cpu: "1000m"
+        livenessProbe:
+          exec:
+            command:
+            - pg_isready
+            - -U
+            - hisn_admin
+            - -d
+            - hisn_platform
+          initialDelaySeconds: 30
+          periodSeconds: 30
+          timeoutSeconds: 10
+          failureThreshold: 3
+        readinessProbe:
+          exec:
+            command:
+            - pg_isready
+            - -U
+            - hisn_admin
+            - -d
+            - hisn_platform
+          initialDelaySeconds: 10
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 3
+      volumes:
+      - name: postgres-data
+        persistentVolumeClaim:
+          claimName: postgres-pvc
+      - name: postgres-config
+        configMap:
+          name: hisn-platform-config
+      - name: init-scripts
+        configMap:
+          name: hisn-platform-config
+          items:
+          - key: schema.sql
+            path: schema.sql
+---
+# منصة حصن - Database Service
+# Hisn Platform Database Kubernetes Service
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: hisn-database
+  namespace: hisn-platform
+  labels:
+    app: hisn-platform
+    component: database
+    tier: backend
+spec:
+  type: ClusterIP
+  ports:
+  - port: 5432
+    targetPort: 5432
+    protocol: TCP
+    name: postgres
+  selector:
+    app: hisn-platform
+    component: database
+---
+# منصة حصن - Database PVC
+# Hisn Platform Database Persistent Volume Claim
+
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: postgres-pvc
+  namespace: hisn-platform
+  labels:
+    app: hisn-platform
+    component: database
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 20Gi
+  storageClassName: standard

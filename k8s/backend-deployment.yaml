@@ -1,0 +1,209 @@
+# منصة حصن - Backend Deployment
+# Hisn Platform Backend Kubernetes Deployment
+
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: hisn-backend
+  namespace: hisn-platform
+  labels:
+    app: hisn-platform
+    component: backend
+    tier: backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: hisn-platform
+      component: backend
+  template:
+    metadata:
+      labels:
+        app: hisn-platform
+        component: backend
+        tier: backend
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        fsGroup: 1000
+      containers:
+      - name: backend
+        image: hisn-platform/backend:1.0.0
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8080
+          name: http
+        env:
+        # إعدادات التطبيق
+        - name: SPRING_PROFILES_ACTIVE
+          value: "production"
+        - name: SERVER_PORT
+          value: "8080"
+        - name: TZ
+          value: "Asia/Riyadh"
+        
+        # إعدادات قاعدة البيانات
+        - name: SPRING_DATASOURCE_URL
+          value: "jdbc:postgresql://hisn-database:5432/hisn_platform"
+        - name: SPRING_DATASOURCE_USERNAME
+          value: "hisn_app"
+        - name: SPRING_DATASOURCE_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: hisn-platform-secret
+              key: database-password
+        
+        # إعدادات JWT
+        - name: JWT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: hisn-platform-secret
+              key: jwt-secret
+        - name: JWT_EXPIRATION
+          value: "86400000"
+        
+        # إعدادات Zoom API
+        - name: ZOOM_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: hisn-platform-secret
+              key: zoom-api-key
+        - name: ZOOM_API_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: hisn-platform-secret
+              key: zoom-api-secret
+        - name: ZOOM_API_BASE_URL
+          value: "https://api.zoom.us/v2"
+        
+        # إعدادات الدفع
+        - name: PAYPAL_CLIENT_ID
+          valueFrom:
+            secretKeyRef:
+              name: hisn-platform-secret
+              key: paypal-client-id
+        - name: PAYPAL_CLIENT_SECRET
+          valueFrom:
+            secretKeyRef:
+              name: hisn-platform-secret
+              key: paypal-client-secret
+        - name: STRIPE_SECRET_KEY
+          valueFrom:
+            secretKeyRef:
+              name: hisn-platform-secret
+              key: stripe-secret-key
+        - name: STRIPE_PUBLISHABLE_KEY
+          valueFrom:
+            secretKeyRef:
+              name: hisn-platform-secret
+              key: stripe-publishable-key
+        
+        # إعدادات البريد الإلكتروني
+        - name: MAIL_USERNAME
+          valueFrom:
+            secretKeyRef:
+              name: hisn-platform-secret
+              key: mail-username
+        - name: MAIL_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: hisn-platform-secret
+              key: mail-password
+        - name: MAIL_HOST
+          value: "smtp.gmail.com"
+        - name: MAIL_PORT
+          value: "587"
+        
+        # إعدادات Redis
+        - name: SPRING_REDIS_HOST
+          value: "hisn-redis"
+        - name: SPRING_REDIS_PORT
+          value: "6379"
+        
+        volumeMounts:
+        - name: config-volume
+          mountPath: /app/config
+          readOnly: true
+        resources:
+          requests:
+            memory: "1Gi"
+            cpu: "500m"
+          limits:
+            memory: "2Gi"
+            cpu: "1000m"
+        livenessProbe:
+          httpGet:
+            path: /api/health
+            port: 8080
+          initialDelaySeconds: 60
+          periodSeconds: 30
+          timeoutSeconds: 10
+          failureThreshold: 3
+        readinessProbe:
+          httpGet:
+            path: /api/health
+            port: 8080
+          initialDelaySeconds: 30
+          periodSeconds: 10
+          timeoutSeconds: 5
+          failureThreshold: 3
+      volumes:
+      - name: config-volume
+        configMap:
+          name: hisn-platform-config
+---
+# منصة حصن - Backend Service
+# Hisn Platform Backend Kubernetes Service
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: hisn-backend
+  namespace: hisn-platform
+  labels:
+    app: hisn-platform
+    component: backend
+    tier: backend
+spec:
+  type: ClusterIP
+  ports:
+  - port: 8080
+    targetPort: 8080
+    protocol: TCP
+    name: http
+  selector:
+    app: hisn-platform
+    component: backend
+---
+# منصة حصن - Backend HPA
+# Hisn Platform Backend Horizontal Pod Autoscaler
+
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: hisn-backend-hpa
+  namespace: hisn-platform
+  labels:
+    app: hisn-platform
+    component: backend
+spec:
+  scaleTargetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: hisn-backend
+  minReplicas: 2
+  maxReplicas: 10
+  metrics:
+  - type: Resource
+    resource:
+      name: cpu
+      target:
+        type: Utilization
+        averageUtilization: 80
+  - type: Resource
+    resource:
+      name: memory
+      target:
+        type: Utilization
+        averageUtilization: 80

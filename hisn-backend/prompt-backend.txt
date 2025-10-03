@@ -1,0 +1,109 @@
+# Project: منصة حصن (Hisn)
+# Backend: Java + Spring Boot
+# Database: PostgreSQL
+# Features: إدارة المستخدمين، الحجوزات، الدفع، تكامل Zoom API، Authentication & Security
+# Objective: توليد كل الأكواد اللازمة للـ Backend مع APIs جاهزة للتواصل مع Frontend Web و Mobile
+
+1. إعداد المشروع:
+- استخدم Spring Boot 3.x
+- Java 17+
+- Maven project
+- Dependencies:
+  - spring-boot-starter-web
+  - spring-boot-starter-data-jpa
+  - spring-boot-starter-security
+  - spring-boot-starter-validation
+  - spring-boot-starter-mail (لإشعارات البريد)
+  - postgresql driver
+  - spring-boot-starter-test (للاختبارات)
+  - spring-boot-starter-thymeleaf (إن لزم واجهة بسيطة)
+  - stripe-java أو placeholder ل PayPal / Stripe
+  - WebClient / RestTemplate لتكامل Zoom API
+
+2. Database Schema (PostgreSQL):
+- Users:
+  - id (PK)
+  - full_name
+  - email (unique)
+  - phone
+  - password (hashed)
+  - user_type (enum: FEMALE, EXPERT, ADMIN)
+  - profile_image_url
+  - created_at, updated_at
+- Bookings:
+  - id (PK)
+  - user_id (FK → Users.id)
+  - expert_id (FK → Users.id)
+  - service_type (enum: PSYCHO_SUPPORT, LEGAL_SUPPORT, SELF_DEFENSE, MEDICAL)
+  - date_time
+  - status (enum: PENDING, CONFIRMED, CANCELLED)
+  - zoom_link
+  - payment_status (enum: UNPAID, PAID)
+- Payments:
+  - id (PK)
+  - booking_id (FK → Bookings.id)
+  - amount
+  - payment_method (enum: PAYPAL, STRIPE)
+  - status (enum: PENDING, SUCCESS, FAILED)
+  - transaction_id
+  - created_at
+- ZoomMeetings:
+  - id (PK)
+  - booking_id (FK → Bookings.id)
+  - meeting_id
+  - start_url
+  - join_url
+  - created_at
+
+3. API Endpoints:
+- UsersController:
+  - POST /users/register → تسجيل مستخدم
+  - POST /users/login → تسجيل الدخول + JWT
+  - GET /users/{id} → جلب بيانات المستخدم
+  - PUT /users/{id} → تحديث بيانات المستخدم
+- BookingsController:
+  - POST /bookings → إنشاء حجز
+  - GET /bookings/{id} → جلب الحجز
+  - PUT /bookings/{id}/status → تحديث حالة الحجز
+  - GET /users/{id}/bookings → جلب جميع حجوزات المستخدم
+- PaymentsController:
+  - POST /payments → إنشاء دفعة
+  - GET /payments/{id} → جلب حالة الدفع
+  - PUT /payments/{id}/status → تحديث حالة الدفع
+- ZoomController:
+  - POST /zoom/meetings → إنشاء Zoom Meeting بعد الدفع
+  - GET /zoom/meetings/{id} → جلب بيانات الاجتماع
+
+4. Security:
+- Spring Security + JWT
+- Password hashing (BCrypt)
+- Role-based access (FEMALE / EXPERT / ADMIN)
+
+5. Services:
+- UserService
+- BookingService
+- PaymentService
+- ZoomService
+- NotificationService (Email + Placeholder for Push Notifications)
+
+6. Exception Handling:
+- GlobalExceptionHandler
+- Custom exceptions لكل حالة (UserNotFound, BookingNotFound, PaymentFailed)
+
+7. Logging:
+- Use SLF4J / Logback
+- Log جميع العمليات المهمة
+
+8. Comments:
+- ضع **Comments واضحة داخل كل Class و Method** لتوضح الغرض والاستخدام
+
+9. Integration:
+- كل API جاهز للتواصل مع:
+  - Frontend Web (ReactJS)
+  - Mobile App (React Native)
+- دعم JSON response
+- JSON Request validation باستخدام @Valid و Bean Validation
+
+10. Testing:
+- Unit tests لكل Service
+- Integration tests لكل Controller

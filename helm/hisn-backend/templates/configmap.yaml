@@ -1,0 +1,88 @@
+# منصة حصن - Backend ConfigMap
+# Hisn Platform Backend Kubernetes ConfigMap
+
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "hisn-backend.fullname" . }}-config
+  labels:
+    {{- include "hisn-backend.labels" . | nindent 4 }}
+data:
+  # إعدادات التطبيق
+  application.yml: |
+    server:
+      port: {{ .Values.env.SERVER_PORT }}
+      servlet:
+        context-path: /api
+    
+    spring:
+      application:
+        name: hisn-platform
+      
+      datasource:
+        url: jdbc:postgresql://{{ .Values.database.host }}:{{ .Values.database.port }}/{{ .Values.database.name }}
+        username: {{ .Values.database.username }}
+        driver-class-name: org.postgresql.Driver
+      
+      jpa:
+        hibernate:
+          ddl-auto: validate
+        show-sql: false
+        properties:
+          hibernate:
+            dialect: org.hibernate.dialect.PostgreSQLDialect
+            format_sql: true
+      
+      mail:
+        host: {{ .Values.mail.host }}
+        port: {{ .Values.mail.port }}
+        username: ${MAIL_USERNAME}
+        password: ${MAIL_PASSWORD}
+        properties:
+          mail:
+            smtp:
+              auth: true
+              starttls:
+                enable: true
+      
+      {{- if .Values.redis.enabled }}
+      redis:
+        host: {{ .Values.redis.host }}
+        port: {{ .Values.redis.port }}
+        timeout: 2000ms
+        lettuce:
+          pool:
+            max-active: 8
+            max-idle: 8
+            min-idle: 0
+      {{- end }}
+    
+    # JWT Configuration
+    jwt:
+      secret: ${JWT_SECRET}
+      expiration: {{ .Values.jwt.expiration }}
+    
+    # Zoom API Configuration
+    zoom:
+      api:
+        key: ${ZOOM_API_KEY}
+        secret: ${ZOOM_API_SECRET}
+        base-url: {{ .Values.zoom.baseUrl }}
+    
+    # Payment Configuration
+    payment:
+      paypal:
+        client-id: ${PAYPAL_CLIENT_ID}
+        client-secret: ${PAYPAL_CLIENT_SECRET}
+        mode: production
+      stripe:
+        secret-key: ${STRIPE_SECRET_KEY}
+        publishable-key: ${STRIPE_PUBLISHABLE_KEY}
+    
+    # Logging Configuration
+    logging:
+      level:
+        com.hisn: INFO
+        org.springframework.security: WARN
+        org.hibernate.SQL: WARN
+        org.hibernate.type.descriptor.sql.BasicBinder: WARN

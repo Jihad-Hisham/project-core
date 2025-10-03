@@ -1,0 +1,108 @@
+{
+  "common": {
+    "loading": "جاري التحميل...",
+    "error": "حدث خطأ",
+    "success": "تم بنجاح",
+    "cancel": "إلغاء",
+    "confirm": "تأكيد",
+    "save": "حفظ",
+    "edit": "تعديل",
+    "delete": "حذف",
+    "back": "رجوع",
+    "next": "التالي",
+    "previous": "السابق",
+    "close": "إغلاق",
+    "open": "فتح",
+    "search": "بحث",
+    "filter": "تصفية",
+    "sort": "ترتيب",
+    "refresh": "تحديث",
+    "retry": "إعادة المحاولة",
+    "yes": "نعم",
+    "no": "لا",
+    "ok": "موافق"
+  },
+  "navigation": {
+    "home": "الرئيسية",
+    "booking": "الحجز",
+    "notifications": "الإشعارات",
+    "profile": "الملف الشخصي",
+    "chat": "المحادثة",
+    "admin": "الإدارة"
+  },
+  "auth": {
+    "login": {
+      "title": "تسجيل الدخول",
+      "subtitle": "مرحباً بك في منصة حصن",
+      "email": "البريد الإلكتروني",
+      "password": "كلمة المرور",
+      "rememberMe": "تذكرني",
+      "forgotPassword": "نسيت كلمة المرور؟",
+      "loginButton": "تسجيل الدخول",
+      "noAccount": "ليس لديك حساب؟",
+      "createAccount": "إنشاء حساب جديد"
+    },
+    "register": {
+      "title": "إنشاء حساب جديد",
+      "subtitle": "انضم إلى منصة حصن",
+      "fullName": "الاسم الكامل",
+      "email": "البريد الإلكتروني",
+      "phone": "رقم الهاتف",
+      "birthDate": "تاريخ الميلاد",
+      "gender": "الجنس",
+      "genderMale": "ذكر",
+      "genderFemale": "أنثى",
+      "userType": "نوع المستخدم",
+      "userTypeUser": "مستفيد",
+      "userTypeExpert": "مختص",
+      "password": "كلمة المرور",
+      "confirmPassword": "تأكيد كلمة المرور",
+      "terms": "أوافق على الشروط والأحكام",
+      "registerButton": "إنشاء الحساب",
+      "hasAccount": "لديك حساب بالفعل؟",
+      "loginNow": "تسجيل الدخول الآن"
+    }
+  },
+  "home": {
+    "title": "منصة حصن",
+    "subtitle": "نحو صحة نفسية أفضل",
+    "description": "منصة شاملة للاستشارات النفسية والدعم النفسي",
+    "getStarted": "ابدأ الآن",
+    "learnMore": "اعرف المزيد",
+    "services": {
+      "title": "خدماتنا",
+      "psychological": "دعم نفسي وعاطفي",
+      "legal": "دعم قانوني",
+      "defense": "دفاع عن النفس",
+      "healthcare": "أطباء نساء",
+      "chat": "احكي موقف بسرية"
+    }
+  },
+  "booking": {
+    "title": "حجز موعد",
+    "selectService": "اختر الخدمة",
+    "selectExpert": "اختر المختص",
+    "selectDateTime": "اختر التاريخ والوقت",
+    "payment": "الدفع",
+    "confirmation": "التأكيد"
+  },
+  "notifications": {
+    "title": "الإشعارات",
+    "empty": "لا توجد إشعارات",
+    "markAllRead": "تعيين الكل كمقروء"
+  },
+  "profile": {
+    "title": "الملف الشخصي",
+    "personalInfo": "المعلومات الشخصية",
+    "bookingHistory": "تاريخ الحجوزات",
+    "paymentHistory": "تاريخ المدفوعات",
+    "settings": "الإعدادات"
+  },
+  "chat": {
+    "title": "المحادثة",
+    "groupChat": "المحادثة الجماعية",
+    "privateChat": "المحادثة الخاصة",
+    "sendMessage": "أرسل رسالة",
+    "typeMessage": "اكتب رسالة..."
+  }
+}

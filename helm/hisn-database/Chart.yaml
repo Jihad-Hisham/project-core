@@ -1,0 +1,23 @@
+# منصة حصن - Database Helm Chart
+# Hisn Platform Database Helm Chart
+
+apiVersion: v2
+name: hisn-database
+description: A Helm chart for Hisn Platform Database (PostgreSQL)
+type: application
+version: 1.0.0
+appVersion: "15.0"
+
+keywords:
+  - hisn
+  - platform
+  - database
+  - postgresql
+
+home: https://hisn-platform.com
+sources:
+  - https://github.com/hisn-platform/database
+
+maintainers:
+  - name: Hisn Platform Team
+    email: team@hisn-platform.com

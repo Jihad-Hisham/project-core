@@ -1,0 +1,30 @@
+# منصة حصن - Backend Helm Chart
+# Hisn Platform Backend Helm Chart
+
+apiVersion: v2
+name: hisn-backend
+description: A Helm chart for Hisn Platform Backend (Spring Boot)
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+
+keywords:
+  - hisn
+  - platform
+  - backend
+  - spring-boot
+  - java
+
+home: https://hisn-platform.com
+sources:
+  - https://github.com/hisn-platform/backend
+
+maintainers:
+  - name: Hisn Platform Team
+    email: team@hisn-platform.com
+
+dependencies:
+  - name: postgresql
+    version: "12.x.x"
+    repository: "https://charts.bitnami.com/bitnami"
+    condition: postgresql.enabled

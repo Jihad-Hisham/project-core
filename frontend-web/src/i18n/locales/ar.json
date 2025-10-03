@@ -1,0 +1,218 @@
+{
+  "common": {
+    "loading": "جاري التحميل...",
+    "error": "حدث خطأ",
+    "success": "تم بنجاح",
+    "cancel": "إلغاء",
+    "confirm": "تأكيد",
+    "save": "حفظ",
+    "edit": "تعديل",
+    "delete": "حذف",
+    "back": "رجوع",
+    "next": "التالي",
+    "previous": "السابق",
+    "close": "إغلاق",
+    "open": "فتح",
+    "search": "بحث",
+    "filter": "تصفية",
+    "sort": "ترتيب",
+    "refresh": "تحديث",
+    "retry": "إعادة المحاولة",
+    "yes": "نعم",
+    "no": "لا",
+    "ok": "موافق",
+    "close": "إغلاق"
+  },
+  "navigation": {
+    "home": "الرئيسية",
+    "booking": "الحجز",
+    "notifications": "الإشعارات",
+    "profile": "الملف الشخصي",
+    "chat": "المحادثة",
+    "admin": "الإدارة",
+    "articles": "المقالات",
+    "videos": "الفيديوهات",
+    "about": "من نحن",
+    "contact": "اتصل بنا",
+    "login": "تسجيل الدخول",
+    "register": "إنشاء حساب",
+    "logout": "تسجيل الخروج"
+  },
+  "auth": {
+    "login": {
+      "title": "تسجيل الدخول",
+      "subtitle": "مرحباً بك في منصة حصن",
+      "email": "البريد الإلكتروني",
+      "password": "كلمة المرور",
+      "rememberMe": "تذكرني",
+      "forgotPassword": "نسيت كلمة المرور؟",
+      "loginButton": "تسجيل الدخول",
+      "noAccount": "ليس لديك حساب؟",
+      "createAccount": "إنشاء حساب جديد"
+    },
+    "register": {
+      "title": "إنشاء حساب جديد",
+      "subtitle": "انضم إلى منصة حصن",
+      "fullName": "الاسم الكامل",
+      "email": "البريد الإلكتروني",
+      "phone": "رقم الهاتف",
+      "birthDate": "تاريخ الميلاد",
+      "gender": "الجنس",
+      "genderMale": "ذكر",
+      "genderFemale": "أنثى",
+      "userType": "نوع المستخدم",
+      "userTypeUser": "مستفيد",
+      "userTypeExpert": "مختص",
+      "password": "كلمة المرور",
+      "confirmPassword": "تأكيد كلمة المرور",
+      "terms": "أوافق على الشروط والأحكام",
+      "registerButton": "إنشاء الحساب",
+      "hasAccount": "لديك حساب بالفعل؟",
+      "loginNow": "تسجيل الدخول الآن"
+    },
+    "validation": {
+      "required": "هذا الحقل مطلوب",
+      "email": "البريد الإلكتروني غير صحيح",
+      "password": "كلمة المرور يجب أن تكون 8 أحرف على الأقل",
+      "passwordMatch": "كلمة المرور غير متطابقة",
+      "phone": "رقم الهاتف غير صحيح",
+      "minLength": "يجب أن يكون {{min}} أحرف على الأقل",
+      "maxLength": "يجب أن يكون {{max}} أحرف على الأكثر"
+    }
+  },
+  "home": {
+    "title": "منصة حصن",
+    "subtitle": "نحو صحة نفسية أفضل",
+    "description": "منصة شاملة للاستشارات النفسية والدعم النفسي",
+    "getStarted": "ابدأ الآن",
+    "learnMore": "اعرف المزيد",
+    "services": {
+      "title": "خدماتنا",
+      "psychological": "دعم نفسي وعاطفي",
+      "legal": "دعم قانوني",
+      "defense": "دفاع عن النفس",
+      "healthcare": "أطباء نساء",
+      "chat": "احكي موقف بسرية"
+    },
+    "features": {
+      "title": "مميزاتنا",
+      "secure": "آمن ومحمي",
+      "confidential": "سري تماماً",
+      "professional": "مختصون معتمدون",
+      "available": "متاح 24/7"
+    },
+    "testimonials": {
+      "title": "آراء المستفيدين",
+      "subtitle": "قصص نجاح حقيقية"
+    }
+  },
+  "booking": {
+    "title": "حجز موعد",
+    "selectService": "اختر الخدمة",
+    "selectExpert": "اختر المختص",
+    "selectDateTime": "اختر التاريخ والوقت",
+    "payment": "الدفع",
+    "confirmation": "التأكيد",
+    "services": {
+      "psychological": "دعم نفسي وعاطفي",
+      "legal": "دعم قانوني",
+      "defense": "دفاع عن النفس",
+      "healthcare": "أطباء نساء"
+    },
+    "experts": {
+      "title": "المختصون المتاحون",
+      "rating": "التقييم",
+      "experience": "الخبرة",
+      "specialization": "التخصص",
+      "available": "متاح",
+      "busy": "مشغول"
+    },
+    "calendar": {
+      "title": "اختر التاريخ والوقت",
+      "available": "متاح",
+      "unavailable": "غير متاح",
+      "selected": "محدد"
+    },
+    "payment": {
+      "title": "الدفع",
+      "amount": "المبلغ",
+      "method": "طريقة الدفع",
+      "paypal": "PayPal",
+      "stripe": "Stripe",
+      "payButton": "ادفع الآن"
+    },
+    "confirmation": {
+      "title": "تم تأكيد الحجز",
+      "bookingId": "رقم الحجز",
+      "expert": "المختص",
+      "date": "التاريخ",
+      "time": "الوقت",
+      "zoomLink": "رابط الاجتماع",
+      "joinMeeting": "انضم للاجتماع"
+    }
+  },
+  "notifications": {
+    "title": "الإشعارات",
+    "empty": "لا توجد إشعارات",
+    "markAllRead": "تعيين الكل كمقروء",
+    "types": {
+      "booking": "حجز",
+      "payment": "دفع",
+      "reminder": "تذكير",
+      "message": "رسالة",
+      "system": "نظام"
+    },
+    "messages": {
+      "bookingConfirmed": "تم تأكيد حجزك",
+      "paymentSuccess": "تم الدفع بنجاح",
+      "meetingReminder": "تذكير بموعدك القادم",
+      "newMessage": "رسالة جديدة من المختص"
+    }
+  },
+  "profile": {
+    "title": "الملف الشخصي",
+    "personalInfo": "المعلومات الشخصية",
+    "bookingHistory": "تاريخ الحجوزات",
+    "paymentHistory": "تاريخ المدفوعات",
+    "settings": "الإعدادات",
+    "editProfile": "تعديل الملف الشخصي",
+    "changePassword": "تغيير كلمة المرور",
+    "deleteAccount": "حذف الحساب"
+  },
+  "chat": {
+    "title": "المحادثة",
+    "groupChat": "المحادثة الجماعية",
+    "privateChat": "المحادثة الخاصة",
+    "sendMessage": "أرسل رسالة",
+    "typeMessage": "اكتب رسالة...",
+    "online": "متصل",
+    "offline": "غير متصل",
+    "typing": "يكتب...",
+    "lastSeen": "آخر ظهور"
+  },
+  "admin": {
+    "title": "لوحة الإدارة",
+    "dashboard": "الرئيسية",
+    "users": "المستخدمون",
+    "bookings": "الحجوزات",
+    "payments": "المدفوعات",
+    "experts": "المختصون",
+    "reports": "التقارير",
+    "settings": "الإعدادات"
+  },
+  "errors": {
+    "networkError": "خطأ في الشبكة",
+    "serverError": "خطأ في الخادم",
+    "notFound": "الصفحة غير موجودة",
+    "unauthorized": "غير مصرح لك",
+    "forbidden": "ممنوع",
+    "validationError": "خطأ في التحقق",
+    "unknownError": "خطأ غير معروف"
+  },
+  "success": {
+    "bookingCreated": "تم إنشاء الحجز بنجاح",
+    "paymentProcessed": "تم معالجة الدفع بنجاح",
+    "profileUpdated": "تم تحديث الملف الشخصي بنجاح",
+    "messageSent": "تم إرسال الرسالة بنجاح"
+  }
+}

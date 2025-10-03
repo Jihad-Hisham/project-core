@@ -1,0 +1,14 @@
+# منصة حصن - Namespace
+# Hisn Platform Kubernetes Namespace
+
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: hisn-platform
+  labels:
+    name: hisn-platform
+    app: hisn-platform
+    environment: production
+  annotations:
+    description: "منصة حصن - مساحة العمل الرئيسية"
+    contact: "team@hisn-platform.com"

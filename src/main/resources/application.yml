@@ -1,0 +1,65 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: hisn-platform
+  
+  datasource:
+    url: jdbc:mysql://localhost:3306/hisn_platform?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: root
+    password: password
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+        format_sql: true
+  
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: ${MAIL_USERNAME:your-email@gmail.com}
+    password: ${MAIL_PASSWORD:your-app-password}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+# JWT Configuration
+jwt:
+  secret: ${JWT_SECRET:hisn-platform-secret-key-for-jwt-token-generation-2024}
+  expiration: 86400000 # 24 hours in milliseconds
+
+# Zoom API Configuration
+zoom:
+  api:
+    key: ${ZOOM_API_KEY:your-zoom-api-key}
+    secret: ${ZOOM_API_SECRET:your-zoom-api-secret}
+    base-url: https://api.zoom.us/v2
+
+# Payment Configuration
+payment:
+  paypal:
+    client-id: ${PAYPAL_CLIENT_ID:your-paypal-client-id}
+    client-secret: ${PAYPAL_CLIENT_SECRET:your-paypal-client-secret}
+    mode: sandbox
+  stripe:
+    secret-key: ${STRIPE_SECRET_KEY:your-stripe-secret-key}
+    publishable-key: ${STRIPE_PUBLISHABLE_KEY:your-stripe-publishable-key}
+
+# Logging
+logging:
+  level:
+    com.hisn: DEBUG
+    org.springframework.security: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE

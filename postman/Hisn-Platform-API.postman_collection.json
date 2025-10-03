@@ -1,0 +1,478 @@
+{
+  "info": {
+    "name": "Hisn Platform API",
+    "description": "مجموعة API لمنصة حصن - نظام حجز المختصين",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{jwt_token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080/api",
+      "type": "string"
+    },
+    {
+      "key": "jwt_token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Users",
+      "item": [
+        {
+          "name": "Register User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"firstName\": \"محمد\",\n  \"lastName\": \"أحمد\",\n  \"email\": \"mohamed@example.com\",\n  \"password\": \"password123\",\n  \"phoneNumber\": \"+966501234567\",\n  \"specialization\": \"الطب النفسي\",\n  \"experienceYears\": 5,\n  \"bio\": \"أخصائي نفسي مع 5 سنوات من الخبرة\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/users/register",
+              "host": ["{{base_url}}"],
+              "path": ["users", "register"]
+            }
+          }
+        },
+        {
+          "name": "Login User",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"mohamed@example.com\",\n  \"password\": \"password123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/users/login",
+              "host": ["{{base_url}}"],
+              "path": ["users", "login"]
+            }
+          }
+        },
+        {
+          "name": "Get User by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/users/1",
+              "host": ["{{base_url}}"],
+              "path": ["users", "1"]
+            }
+          }
+        },
+        {
+          "name": "Get All Experts",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/users/experts",
+              "host": ["{{base_url}}"],
+              "path": ["users", "experts"]
+            }
+          }
+        },
+        {
+          "name": "Search Experts",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/users/experts/search?searchTerm=طب&specialization=الطب النفسي&minRating=4.0",
+              "host": ["{{base_url}}"],
+              "path": ["users", "experts", "search"],
+              "query": [
+                {
+                  "key": "searchTerm",
+                  "value": "طب"
+                },
+                {
+                  "key": "specialization",
+                  "value": "الطب النفسي"
+                },
+                {
+                  "key": "minRating",
+                  "value": "4.0"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Bookings",
+      "item": [
+        {
+          "name": "Create Booking",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-User-ID",
+                "value": "1"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"expertId\": 2,\n  \"sessionType\": \"VIDEO_CALL\",\n  \"sessionDuration\": 60,\n  \"sessionDate\": \"2024-12-25T10:00:00\",\n  \"price\": 200.00,\n  \"notes\": \"جلسة استشارة نفسية\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/bookings",
+              "host": ["{{base_url}}"],
+              "path": ["bookings"]
+            }
+          }
+        },
+        {
+          "name": "Get Booking by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/bookings/1",
+              "host": ["{{base_url}}"],
+              "path": ["bookings", "1"]
+            }
+          }
+        },
+        {
+          "name": "Update Booking Status",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"CONFIRMED\",\n  \"notes\": \"تم تأكيد الحجز\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/bookings/1/status",
+              "host": ["{{base_url}}"],
+              "path": ["bookings", "1", "status"]
+            }
+          }
+        },
+        {
+          "name": "Get User Bookings",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/bookings/user/1",
+              "host": ["{{base_url}}"],
+              "path": ["bookings", "user", "1"]
+            }
+          }
+        },
+        {
+          "name": "Rate Booking",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"rating\": 5.0,\n  \"review\": \"جلسة ممتازة ومفيدة جداً\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/bookings/1/rate",
+              "host": ["{{base_url}}"],
+              "path": ["bookings", "1", "rate"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Payments",
+      "item": [
+        {
+          "name": "Create Payment",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-User-ID",
+                "value": "1"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bookingId\": 1,\n  \"paymentMethod\": \"CREDIT_CARD\",\n  \"amount\": 200.00,\n  \"currency\": \"SAR\",\n  \"description\": \"دفع جلسة استشارة نفسية\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/payments",
+              "host": ["{{base_url}}"],
+              "path": ["payments"]
+            }
+          }
+        },
+        {
+          "name": "Get Payment by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/payments/1",
+              "host": ["{{base_url}}"],
+              "path": ["payments", "1"]
+            }
+          }
+        },
+        {
+          "name": "Get User Payments",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/payments/user/1",
+              "host": ["{{base_url}}"],
+              "path": ["payments", "user", "1"]
+            }
+          }
+        },
+        {
+          "name": "Process Refund",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"paymentId\": 1,\n  \"refundAmount\": 200.00,\n  \"refundReason\": \"إلغاء الحجز من قبل المستخدم\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/payments/refund",
+              "host": ["{{base_url}}"],
+              "path": ["payments", "refund"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Zoom Meetings",
+      "item": [
+        {
+          "name": "Create Zoom Meeting",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-User-ID",
+                "value": "2"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"bookingId\": 1,\n  \"meetingTopic\": \"جلسة استشارة نفسية\",\n  \"meetingDescription\": \"جلسة استشارة نفسية مع د. أحمد\",\n  \"meetingType\": \"SCHEDULED\",\n  \"startTime\": \"2024-12-25T10:00:00\",\n  \"duration\": 60,\n  \"timezone\": \"Asia/Riyadh\",\n  \"waitingRoom\": true,\n  \"muteUponEntry\": true\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/zoom/meeting",
+              "host": ["{{base_url}}"],
+              "path": ["zoom", "meeting"]
+            }
+          }
+        },
+        {
+          "name": "Get Zoom Meeting by ID",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/zoom/meeting/1",
+              "host": ["{{base_url}}"],
+              "path": ["zoom", "meeting", "1"]
+            }
+          }
+        },
+        {
+          "name": "Get Host Meetings",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/zoom/meetings/host/2",
+              "host": ["{{base_url}}"],
+              "path": ["zoom", "meetings", "host", "2"]
+            }
+          }
+        },
+        {
+          "name": "Start Meeting",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/zoom/meeting/1/start",
+              "host": ["{{base_url}}"],
+              "path": ["zoom", "meeting", "1", "start"]
+            }
+          }
+        },
+        {
+          "name": "End Meeting",
+          "request": {
+            "method": "POST",
+            "url": {
+              "raw": "{{base_url}}/zoom/meeting/1/end",
+              "host": ["{{base_url}}"],
+              "path": ["zoom", "meeting", "1", "end"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notifications",
+      "item": [
+        {
+          "name": "Create Notification",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 1,\n  \"title\": \"تم تأكيد حجزك\",\n  \"message\": \"تم تأكيد حجزك مع د. أحمد في 25 ديسمبر 2024\",\n  \"type\": \"BOOKING_CONFIRMED\",\n  \"priority\": \"HIGH\",\n  \"deliveryMethod\": \"IN_APP\",\n  \"relatedEntityType\": \"BOOKING\",\n  \"relatedEntityId\": 1\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/notifications",
+              "host": ["{{base_url}}"],
+              "path": ["notifications"]
+            }
+          }
+        },
+        {
+          "name": "Get User Notifications",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/notifications/user/1",
+              "host": ["{{base_url}}"],
+              "path": ["notifications", "user", "1"]
+            }
+          }
+        },
+        {
+          "name": "Mark Notification as Read",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "X-User-ID",
+                "value": "1"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/notifications/1/read",
+              "host": ["{{base_url}}"],
+              "path": ["notifications", "1", "read"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "AI Recommendations",
+      "item": [
+        {
+          "name": "Generate Recommendations",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": 1,\n  \"recommendationType\": \"PERSONALIZED\",\n  \"limit\": 10,\n  \"minScore\": 0.7,\n  \"minConfidence\": 0.6,\n  \"specialization\": \"الطب النفسي\",\n  \"maxPrice\": 300.00,\n  \"minRating\": 4.0\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/ai/recommendations/generate",
+              "host": ["{{base_url}}"],
+              "path": ["ai", "recommendations", "generate"]
+            }
+          }
+        },
+        {
+          "name": "Get User Recommendations",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{base_url}}/ai/recommendations/user/1",
+              "host": ["{{base_url}}"],
+              "path": ["ai", "recommendations", "user", "1"]
+            }
+          }
+        },
+        {
+          "name": "Record Recommendation Feedback",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"recommendationId\": 1,\n  \"interactionType\": \"CLICK\",\n  \"rating\": 4.5,\n  \"feedback\": \"توصية ممتازة\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/ai/recommendations/feedback",
+              "host": ["{{base_url}}"],
+              "path": ["ai", "recommendations", "feedback"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

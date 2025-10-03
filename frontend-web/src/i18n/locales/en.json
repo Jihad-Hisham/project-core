@@ -1,0 +1,218 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "error": "Error occurred",
+    "success": "Success",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "save": "Save",
+    "edit": "Edit",
+    "delete": "Delete",
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous",
+    "close": "Close",
+    "open": "Open",
+    "search": "Search",
+    "filter": "Filter",
+    "sort": "Sort",
+    "refresh": "Refresh",
+    "retry": "Retry",
+    "yes": "Yes",
+    "no": "No",
+    "ok": "OK",
+    "close": "Close"
+  },
+  "navigation": {
+    "home": "Home",
+    "booking": "Booking",
+    "notifications": "Notifications",
+    "profile": "Profile",
+    "chat": "Chat",
+    "admin": "Admin",
+    "articles": "Articles",
+    "videos": "Videos",
+    "about": "About",
+    "contact": "Contact",
+    "login": "Login",
+    "register": "Register",
+    "logout": "Logout"
+  },
+  "auth": {
+    "login": {
+      "title": "Login",
+      "subtitle": "Welcome to Hisn Platform",
+      "email": "Email",
+      "password": "Password",
+      "rememberMe": "Remember me",
+      "forgotPassword": "Forgot password?",
+      "loginButton": "Login",
+      "noAccount": "Don't have an account?",
+      "createAccount": "Create new account"
+    },
+    "register": {
+      "title": "Create Account",
+      "subtitle": "Join Hisn Platform",
+      "fullName": "Full Name",
+      "email": "Email",
+      "phone": "Phone Number",
+      "birthDate": "Birth Date",
+      "gender": "Gender",
+      "genderMale": "Male",
+      "genderFemale": "Female",
+      "userType": "User Type",
+      "userTypeUser": "User",
+      "userTypeExpert": "Expert",
+      "password": "Password",
+      "confirmPassword": "Confirm Password",
+      "terms": "I agree to the terms and conditions",
+      "registerButton": "Create Account",
+      "hasAccount": "Already have an account?",
+      "loginNow": "Login now"
+    },
+    "validation": {
+      "required": "This field is required",
+      "email": "Invalid email address",
+      "password": "Password must be at least 8 characters",
+      "passwordMatch": "Passwords do not match",
+      "phone": "Invalid phone number",
+      "minLength": "Must be at least {{min}} characters",
+      "maxLength": "Must be at most {{max}} characters"
+    }
+  },
+  "home": {
+    "title": "Hisn Platform",
+    "subtitle": "Towards Better Mental Health",
+    "description": "Comprehensive platform for psychological consultations and mental support",
+    "getStarted": "Get Started",
+    "learnMore": "Learn More",
+    "services": {
+      "title": "Our Services",
+      "psychological": "Psychological & Emotional Support",
+      "legal": "Legal Support",
+      "defense": "Self-Defense",
+      "healthcare": "Women's Healthcare",
+      "chat": "Share Your Story Confidentially"
+    },
+    "features": {
+      "title": "Our Features",
+      "secure": "Secure & Protected",
+      "confidential": "Completely Confidential",
+      "professional": "Certified Professionals",
+      "available": "Available 24/7"
+    },
+    "testimonials": {
+      "title": "User Testimonials",
+      "subtitle": "Real Success Stories"
+    }
+  },
+  "booking": {
+    "title": "Book Appointment",
+    "selectService": "Select Service",
+    "selectExpert": "Select Expert",
+    "selectDateTime": "Select Date & Time",
+    "payment": "Payment",
+    "confirmation": "Confirmation",
+    "services": {
+      "psychological": "Psychological & Emotional Support",
+      "legal": "Legal Support",
+      "defense": "Self-Defense",
+      "healthcare": "Women's Healthcare"
+    },
+    "experts": {
+      "title": "Available Experts",
+      "rating": "Rating",
+      "experience": "Experience",
+      "specialization": "Specialization",
+      "available": "Available",
+      "busy": "Busy"
+    },
+    "calendar": {
+      "title": "Select Date & Time",
+      "available": "Available",
+      "unavailable": "Unavailable",
+      "selected": "Selected"
+    },
+    "payment": {
+      "title": "Payment",
+      "amount": "Amount",
+      "method": "Payment Method",
+      "paypal": "PayPal",
+      "stripe": "Stripe",
+      "payButton": "Pay Now"
+    },
+    "confirmation": {
+      "title": "Booking Confirmed",
+      "bookingId": "Booking ID",
+      "expert": "Expert",
+      "date": "Date",
+      "time": "Time",
+      "zoomLink": "Meeting Link",
+      "joinMeeting": "Join Meeting"
+    }
+  },
+  "notifications": {
+    "title": "Notifications",
+    "empty": "No notifications",
+    "markAllRead": "Mark all as read",
+    "types": {
+      "booking": "Booking",
+      "payment": "Payment",
+      "reminder": "Reminder",
+      "message": "Message",
+      "system": "System"
+    },
+    "messages": {
+      "bookingConfirmed": "Your booking has been confirmed",
+      "paymentSuccess": "Payment processed successfully",
+      "meetingReminder": "Reminder for your upcoming appointment",
+      "newMessage": "New message from expert"
+    }
+  },
+  "profile": {
+    "title": "Profile",
+    "personalInfo": "Personal Information",
+    "bookingHistory": "Booking History",
+    "paymentHistory": "Payment History",
+    "settings": "Settings",
+    "editProfile": "Edit Profile",
+    "changePassword": "Change Password",
+    "deleteAccount": "Delete Account"
+  },
+  "chat": {
+    "title": "Chat",
+    "groupChat": "Group Chat",
+    "privateChat": "Private Chat",
+    "sendMessage": "Send Message",
+    "typeMessage": "Type a message...",
+    "online": "Online",
+    "offline": "Offline",
+    "typing": "Typing...",
+    "lastSeen": "Last seen"
+  },
+  "admin": {
+    "title": "Admin Dashboard",
+    "dashboard": "Dashboard",
+    "users": "Users",
+    "bookings": "Bookings",
+    "payments": "Payments",
+    "experts": "Experts",
+    "reports": "Reports",
+    "settings": "Settings"
+  },
+  "errors": {
+    "networkError": "Network error",
+    "serverError": "Server error",
+    "notFound": "Page not found",
+    "unauthorized": "Unauthorized",
+    "forbidden": "Forbidden",
+    "validationError": "Validation error",
+    "unknownError": "Unknown error"
+  },
+  "success": {
+    "bookingCreated": "Booking created successfully",
+    "paymentProcessed": "Payment processed successfully",
+    "profileUpdated": "Profile updated successfully",
+    "messageSent": "Message sent successfully"
+  }
+}

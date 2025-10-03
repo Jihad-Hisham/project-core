@@ -1,0 +1,24 @@
+# منصة حصن - Frontend Helm Chart
+# Hisn Platform Frontend Helm Chart
+
+apiVersion: v2
+name: hisn-frontend
+description: A Helm chart for Hisn Platform Frontend (ReactJS)
+type: application
+version: 1.0.0
+appVersion: "1.0.0"
+
+keywords:
+  - hisn
+  - platform
+  - frontend
+  - reactjs
+  - nginx
+
+home: https://hisn-platform.com
+sources:
+  - https://github.com/hisn-platform/frontend
+
+maintainers:
+  - name: Hisn Platform Team
+    email: team@hisn-platform.com

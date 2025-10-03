@@ -1,0 +1,108 @@
+{
+  "common": {
+    "loading": "Loading...",
+    "error": "Error occurred",
+    "success": "Success",
+    "cancel": "Cancel",
+    "confirm": "Confirm",
+    "save": "Save",
+    "edit": "Edit",
+    "delete": "Delete",
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous",
+    "close": "Close",
+    "open": "Open",
+    "search": "Search",
+    "filter": "Filter",
+    "sort": "Sort",
+    "refresh": "Refresh",
+    "retry": "Retry",
+    "yes": "Yes",
+    "no": "No",
+    "ok": "OK"
+  },
+  "navigation": {
+    "home": "Home",
+    "booking": "Booking",
+    "notifications": "Notifications",
+    "profile": "Profile",
+    "chat": "Chat",
+    "admin": "Admin"
+  },
+  "auth": {
+    "login": {
+      "title": "Login",
+      "subtitle": "Welcome to Hisn Platform",
+      "email": "Email",
+      "password": "Password",
+      "rememberMe": "Remember me",
+      "forgotPassword": "Forgot password?",
+      "loginButton": "Login",
+      "noAccount": "Don't have an account?",
+      "createAccount": "Create new account"
+    },
+    "register": {
+      "title": "Create Account",
+      "subtitle": "Join Hisn Platform",
+      "fullName": "Full Name",
+      "email": "Email",
+      "phone": "Phone Number",
+      "birthDate": "Birth Date",
+      "gender": "Gender",
+      "genderMale": "Male",
+      "genderFemale": "Female",
+      "userType": "User Type",
+      "userTypeUser": "User",
+      "userTypeExpert": "Expert",
+      "password": "Password",
+      "confirmPassword": "Confirm Password",
+      "terms": "I agree to the terms and conditions",
+      "registerButton": "Create Account",
+      "hasAccount": "Already have an account?",
+      "loginNow": "Login now"
+    }
+  },
+  "home": {
+    "title": "Hisn Platform",
+    "subtitle": "Towards Better Mental Health",
+    "description": "Comprehensive platform for psychological consultations and mental support",
+    "getStarted": "Get Started",
+    "learnMore": "Learn More",
+    "services": {
+      "title": "Our Services",
+      "psychological": "Psychological & Emotional Support",
+      "legal": "Legal Support",
+      "defense": "Self-Defense",
+      "healthcare": "Women's Healthcare",
+      "chat": "Share Your Story Confidentially"
+    }
+  },
+  "booking": {
+    "title": "Book Appointment",
+    "selectService": "Select Service",
+    "selectExpert": "Select Expert",
+    "selectDateTime": "Select Date & Time",
+    "payment": "Payment",
+    "confirmation": "Confirmation"
+  },
+  "notifications": {
+    "title": "Notifications",
+    "empty": "No notifications",
+    "markAllRead": "Mark all as read"
+  },
+  "profile": {
+    "title": "Profile",
+    "personalInfo": "Personal Information",
+    "bookingHistory": "Booking History",
+    "paymentHistory": "Payment History",
+    "settings": "Settings"
+  },
+  "chat": {
+    "title": "Chat",
+    "groupChat": "Group Chat",
+    "privateChat": "Private Chat",
+    "sendMessage": "Send Message",
+    "typeMessage": "Type a message..."
+  }
+}
